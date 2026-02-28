@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus | minimalist recruitment</title>
+  <!-- Inter font (SF Pro alternative) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Feather icons (simple, clean) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: #1d1d1f;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* typography */
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* ultra clean containers */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    section {
+      padding: 120px 0;
+      width: 100%;
+    }
+
+    /* soft gray backgrounds */
+    .bg-soft {
+      background-color: #f5f5f7;
+    }
+
+    /* subtle dividers */
+    .thin-divider {
+      height: 1px;
+      background-color: #e6e6e8;
+      width: 100%;
+    }
+
+    /* buttons */
+    .primary-btn {
+      background-color: #1d1d1f;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 500;
+      padding: 14px 42px;
+      border: none;
+      border-radius: 48px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: none;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .primary-btn:hover {
+      background-color: #2d2d2f;
+      transform: scale(1.02);
+    }
+
+    .text-link {
+      color: #6e6e73;
+      font-size: 1.1rem;
+      font-weight: 400;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .text-link:hover {
+      border-bottom-color: #1d1d1f;
+      color: #1d1d1f;
+    }
+
+    /* scroll reveal base (invisible, then fade + slide) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s cubic-bezier(0.15, 0.85, 0.35, 1), transform 0.9s cubic-bezier(0.15, 0.85, 0.35, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 10vw, 5.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #1d1d1f;
+      margin-bottom: 24px;
+    }
+
+    .hero-sub {
+      font-size: 1.8rem;
+      font-weight: 350;
+      color: #6e6e73;
+      max-width: 700px;
+      margin: 0 auto 48px;
+      line-height: 1.3;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* trust statement */
+    .trust-statement {
+      text-align: center;
+      font-size: 4rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .counter-number {
+      font-size: 5.5rem;
+      font-weight: 700;
+      color: #1d1d1f;
+      display: inline-block;
+    }
+
+    /* how it works blocks */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 60px;
+      margin-top: 40px;
+    }
+
+    .how-item {
+      text-align: center;
+    }
+
+    .how-icon {
+      font-size: 2.8rem;
+      color: #2d2d2f;
+      margin-bottom: 32px;
+      opacity: 0.85;
+      transition: transform 0.25s ease;
+    }
+
+    .how-item:hover .how-icon {
+      transform: translateY(-6px);
+    }
+
+    .how-item h3 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .how-item p {
+      color: #6e6e73;
+      font-size: 1.3rem;
+      font-weight: 350;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    /* featured opportunities — minimal job list */
+    .job-list {
+      margin-top: 60px;
+    }
+
+    .job-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid #e8e8ed;
+      transition: background-color 0.2s;
+    }
+
+    .job-row:first-of-type {
+      border-top: 1px solid #e8e8ed;
+    }
+
+    .job-row:hover {
+      background-color: #f9f9fb;
+      margin: 0 -20px;
+      padding: 24px 20px;
+    }
+
+    .job-info h4 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .job-meta {
+      color: #6e6e73;
+      font-size: 1.1rem;
+      display: flex;
+      gap: 28px;
+    }
+
+    .apply-mini {
+      background: none;
+      border: none;
+      color: #1d1d1f;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 24px;
+      border-radius: 40px;
+      transition: background 0.2s;
+    }
+
+    .apply-mini:hover {
+      background: #f0f0f2;
+    }
+
+    /* why choose us — bold statements */
+    .why-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+
+    .why-row {
+      display: flex;
+      align-items: baseline;
+      gap: 60px;
+      border-bottom: 1px solid #ececf0;
+      padding-bottom: 40px;
+    }
+
+    .why-row:last-child {
+      border-bottom: none;
+    }
+
+    .why-big {
+      font-size: 4rem;
+      font-weight: 600;
+      min-width: 380px;
+      color: #1d1d1f;
+    }
+
+    .why-desc {
+      font-size: 2rem;
+      font-weight: 350;
+      color: #6e6e73;
+      line-height: 1.3;
+    }
+
+    /* testimonial */
+    .testimonial-container {
+      max-width: 840px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .testimonial-quote {
+      font-size: 2.4rem;
+      font-weight: 450;
+      line-height: 1.4;
+      color: #1d1d1f;
+      margin-bottom: 40px;
+    }
+
+    .testimonial-author {
+      font-size: 1.3rem;
+      color: #6e6e73;
+      margin-bottom: 40px;
+    }
+
+    .dot-nav {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 10px;
+      background: #d2d2d6;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: #1d1d1f;
+      width: 28px;
+    }
+
+    /* final cta */
+    .final-cta {
+      background-color: #f5f5f7;
+      border-radius: 48px;
+      padding: 100px 40px;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: 4.5rem;
+      font-weight: 600;
+      margin-bottom: 40px;
+    }
+
+    .final-cta .primary-btn {
+      font-size: 1.6rem;
+      padding: 18px 70px;
+    }
+
+    /* footer */
+    .footer {
+      padding: 60px 0 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #6e6e73;
+      font-size: 0.95rem;
+      text-decoration: none;
+      line-height: 1.8;
+    }
+
+    .footer-col a:hover {
+      color: #1d1d1f;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .social-links a {
+      color: #6e6e73;
+      font-size: 1.4rem;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+      color: #1d1d1f;
+    }
+
+    .copyright {
+      text-align: center;
+      color: #8e8e93;
+      font-size: 0.9rem;
+      border-top: 1px solid #e6e6e8;
+      padding-top: 30px;
+      margin-top: 40px;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      section { padding: 90px 0; }
+      .how-grid { grid-template-columns: 1fr; gap: 50px; }
+      .why-row { flex-direction: column; gap: 20px; }
+      .why-big { min-width: auto; font-size: 3rem; }
+      .why-desc { font-size: 1.6rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 4rem; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 24px; }
+      .job-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .job-meta { flex-wrap: wrap; gap: 16px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .final-cta h2 { font-size: 3rem; }
+    }
+
+    /* fade-in hero on load */
+    .fade-hero {
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* subtle counter animation */
+    .stat-value {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-content fade-hero">
+      <h1>Find Work That Moves<br>You Forward.</h1>
+      <div class="hero-sub">Curated opportunities at the world’s most ambitious companies.</div>
+      <div class="hero-cta">
+        <button class="primary-btn">Get Started</button>
+        <span class="text-link">Hire Talent →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STATEMENT (counter) -->
+  <section style="padding-top: 40px;">
+    <div class="container trust-statement reveal">
+      <span class="counter-number" data-target="10500" id="counter">0</span>+ <span style="font-size: 4rem;">Careers Transformed</span>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="container">
+      <div class="how-grid">
+        <div class="how-item reveal">
+          <div class="how-icon"><i class="far fa-user-circle"></i></div>
+          <h3>Create Profile</h3>
+          <p>2 minutes, no fluff. Just your story.</p>
+        </div>
+        <div class="how-item reveal">
+          <div class="how-icon"><i class="far fa-compass"></i></div>
+          <h3>Get Matched</h3>
+          <p>Intelligent fit, not keyword bingo.</p>
+        </div>
+        <div class="how-item reveal">
+          <div class="how-icon"><i class="far fa-handshake"></i></div>
+          <h3>Get Hired</h3>
+          <p>Fast decisions, human conversations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED OPPORTUNITIES (clean job list) -->
+  <section class="bg-soft">
+    <div class="container">
+      <h2 style="font-size: 3rem; font-weight: 600; margin-bottom: 20px;">Featured opportunities</h2>
+      <div class="job-list">
+        <div class="job-row reveal">
+          <div class="job-info">
+            <h4>Lead Product Designer</h4>
+            <div class="job-meta"><span>Cupertino, CA</span><span>Full-time</span><span>$190k – $220k</span></div>
+          </div>
+          <button class="apply-mini">Apply</button>
+        </div>
+        <div class="job-row reveal">
+          <div class="job-info">
+            <h4>iOS Engineer — Core Audio</h4>
+            <div class="job-meta"><span>Seattle / remote</span><span>Equity available</span><span>$170k+</span></div>
+          </div>
+          <button class="apply-mini">Apply</button>
+        </div>
+        <div class="job-row reveal">
+          <div class="job-info">
+            <h4>AI Research Scientist</h4>
+            <div class="job-meta"><span>London · hybrid</span><span>PhD / MS</span><span>£140k</span></div>
+          </div>
+          <button class="apply-mini">Apply</button>
+        </div>
+        <div class="job-row reveal">
+          <div class="job-info">
+            <h4>Growth Marketing Lead</h4>
+            <div class="job-meta"><span>NYC · 4 days in office</span><span>Series B</span><span>$160k + bonus</span></div>
+          </div>
+          <button class="apply-mini">Apply</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US (big typography) -->
+  <section>
+    <div class="container why-grid">
+      <div class="why-row reveal">
+        <div class="why-big">Precision Matching.</div>
+        <div class="why-desc">We don’t just skim resumes — we understand your craft, your goals, and your ideal culture fit.</div>
+      </div>
+      <div class="why-row reveal">
+        <div class="why-big">Faster Hiring.</div>
+        <div class="why-desc">Average time from first conversation to offer: 9 days. No endless loops.</div>
+      </div>
+      <div class="why-row reveal">
+        <div class="why-big">Human Support.</div>
+        <div class="why-desc">Real people, real insight. You’ll never talk to a chatbot about your career.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (minimal slider) -->
+  <section class="bg-soft">
+    <div class="container testimonial-container">
+      <div class="testimonial-quote reveal" id="testimonial-text">
+        “The most thoughtful hiring process I’ve ever experienced. They truly understood what I wanted.”
+      </div>
+      <div class="testimonial-author reveal" id="testimonial-author">
+        — Alex Rivera, Principal Engineer at Stripe
+      </div>
+      <div class="dot-nav reveal">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="container final-cta reveal">
+      <h2>Your Next Role<br>Starts Here.</h2>
+      <button class="primary-btn">Create Your Profile</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p style="font-weight: 500; margin-bottom: 16px;">Nexus</p>
+          <p>© 2026 Nexus Recruitment<br>All rights reserved.</p>
+        </div>
+        <div class="footer-col">
+          <p style="font-weight: 500;">Candidates</p>
+          <p><a href="#">Find jobs</a></p>
+          <p><a href="#">Create profile</a></p>
+          <p><a href="#">Career insights</a></p>
+        </div>
+        <div class="footer-col">
+          <p style="font-weight: 500;">Employers</p>
+          <p><a href="#">Hire talent</a></p>
+          <p><a href="#">Pricing</a></p>
+          <p><a href="#">Resources</a></p>
+        </div>
+        <div class="footer-col">
+          <p style="font-weight: 500;">Connect</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+          <p style="margin-top: 24px;">hello@nexus.work<br>+1 (415) 555‑7100</p>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>Designed in California</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // reveal on scroll (ultra smooth)
+    const reveals = document.querySelectorAll('.reveal');
+
+    function checkReveal() {
+      reveals.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) {
+          el.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', checkReveal);
+    window.addEventListener('load', checkReveal);
+
+    // simple counter for "Careers Transformed"
+    const counterEl = document.getElementById('counter');
+    const target = parseInt(counterEl.getAttribute('data-target'));
+    let current = 0;
+    const increment = target / 60; // smooth-ish
+
+    function animateCounter() {
+      if (current < target) {
+        current += increment;
+        if (current > target) current = target;
+        counterEl.innerText = Math.floor(current).toLocaleString();
+        requestAnimationFrame(animateCounter);
+      } else {
+        counterEl.innerText = target.toLocaleString();
+      }
+    }
+
+    // start counter when in view (simple trigger)
+    const trustSection = document.querySelector('.trust-statement');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    observer.observe(trustSection);
+
+    // minimal testimonial slider (no heavy libraries)
+    const dots = document.querySelectorAll('.dot');
+    const quoteEl = document.getElementById('testimonial-text');
+    const authorEl = document.getElementById('testimonial-author');
+
+    const quotes = [
+      { quote: "“The most thoughtful hiring process I’ve ever experienced. They truly understood what I wanted.”", author: "— Alex Rivera, Principal Engineer at Stripe" },
+      { quote: "“I had an offer within 8 days. The roles they suggested were eerily aligned with my values.”", author: "— Priya Menon, Product Lead at Notion" },
+      { quote: "“Finally, a recruitment partner that feels like a real career coach, not a sales pipeline.”", author: "— James Carter, CFO at Rippling" }
+    ];
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        dots.forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        quoteEl.textContent = quotes[idx].quote;
+        authorEl.textContent = quotes[idx].author;
+      });
+    });
+
+    // auto-rotate quotes (very subtle)
+    let qIndex = 0;
+    setInterval(() => {
+      qIndex = (qIndex + 1) % quotes.length;
+      dots.forEach(d => d.classList.remove('active'));
+      dots[qIndex].classList.add('active');
+      quoteEl.style.opacity = '0';
+      authorEl.style.opacity = '0';
+      setTimeout(() => {
+        quoteEl.textContent = quotes[qIndex].quote;
+        authorEl.textContent = quotes[qIndex].author;
+        quoteEl.style.opacity = '1';
+        authorEl.style.opacity = '1';
+      }, 200);
+    }, 6000);
+  </script>
+
+  <style>
+    /* small extra transition for quote fade */
+    #testimonial-text, #testimonial-author {
+      transition: opacity 0.4s ease;
+    }
+  </style>
+</body>
+</html>
